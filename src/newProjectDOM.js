@@ -1,7 +1,20 @@
 import { Project } from "./project.js";
 import { projectsLoad } from "./projectsDOM.js";
 
+function header(projects) {
+    let navigation = document.querySelector("nav");
+    navigation.replaceChildren();
+    let project = document.createElement("button");
+    project.id = "projects";
+    project.textContent = "Projects";
+    navigation.appendChild(project);
+
+    eventListenerProjects(projects, project);
+}
+
 export let newProjectFormLoad = function(projects) {
+    header(projects);
+
     let formDiv = document.getElementById("content");
     formDiv.replaceChildren();
 
@@ -43,6 +56,12 @@ export let newProjectFormLoad = function(projects) {
 
     formDiv.appendChild(form);
     eventListenerAddProject(projects, form);
+}
+
+function eventListenerProjects(projects, button) {
+    button.addEventListener("click", () => {
+        projectsLoad(projects);
+    });
 }
 
 function eventListenerAddProject(projects, form) {

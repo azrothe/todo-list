@@ -1,8 +1,9 @@
 export class Project {
     todoItems = [];
-    constructor(name, shortDescription) {
+    constructor(name, shortDescription, projects) {
         this.name = name;
         this.description = shortDescription;
+        this.projects = projects;
     }
 
     getName() {
@@ -17,12 +18,20 @@ export class Project {
         return this.todoItems;
     }
 
+    getProjects() {
+        return this.projects;
+    }
+
     setName(name) {
         this.name = name;
     }
 
     setDescription(description) {
         this.description = description;
+    }
+
+    setProjects(projects) {
+        this.projects = projects;
     }
 
     addItem(item) {
