@@ -1,7 +1,8 @@
 import { Todo } from "./todo.js";
 import { itemsLoad } from "./itemsDOM.js";
+import { storeObjects } from "./storeData.js";
 
-function header(project) {
+function header(currentObjects) {
     let navigation = document.querySelector("nav");
     navigation.replaceChildren();
     let item = document.createElement("button");
@@ -9,11 +10,11 @@ function header(project) {
     item.textContent = "Items";
     navigation.appendChild(item);
 
-    eventListenerItems(project, item);
+    eventListenerItems(currentObjects, item);
 }
 
-export let newItemFormLoad = function(project) {
-    header(project);
+export let newItemFormLoad = function(currentObjects) {
+    header(currentObjects);
 
     let formDiv = document.getElementById("content");
     formDiv.replaceChildren();
@@ -80,22 +81,23 @@ export let newItemFormLoad = function(project) {
     form.appendChild(submissionDiv);
 
     formDiv.appendChild(form);
-    eventListenerAddItem(project, form);
+    eventListenerAddItem(currentObjects, form);
 }
 
-function eventListenerItems(project, button) {
+function eventListenerItems(currentObjects, button) {
     button.addEventListener("click", () => {
-        itemsLoad(project);
+        itemsLoad(currentObjects);
     });
 }
 
-function eventListenerAddItem(project, form) {
+function eventListenerAddItem(currentObjects, form) {
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         let data = Object.fromEntries(new FormData(form).entries());
-        let newItem = new Todo(data['title'], data['description'], data['dueDate'], data['priority'], project);
-        project.addItem(newItem);
+        let newItem = new Todo(data['title'], data['description'], data['dueDate'], data['priority']);
+        currentObjects.getCurrentProject().addItem(newItem);
+        storeObjects(currentObjects);
 
-        itemsLoad(project);
+        itemsLoad(currentObjects);
     });
 }

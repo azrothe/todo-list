@@ -1,6 +1,7 @@
 import { itemLoad } from "./itemDOM.js";
+import { storeObjects } from "./storeData.js";
 
-function header(item) {
+function header(currentObjects) {
     let navigation = document.querySelector("nav");
     navigation.replaceChildren();
     let itemButton = document.createElement("button");
@@ -8,11 +9,11 @@ function header(item) {
     itemButton.textContent = "Item";
     navigation.appendChild(itemButton);
 
-    eventListenerItem(item, itemButton);
+    eventListenerItem(currentObjects, itemButton);
 }
 
-export let editItemFormLoad = function(item) {
-    header(item);
+export let editItemFormLoad = function(currentObjects) {
+    header(currentObjects);
 
     let formDiv = document.getElementById("content");
     formDiv.replaceChildren();
@@ -38,7 +39,7 @@ export let editItemFormLoad = function(item) {
     titleDiv.appendChild(editTitleButton);
     titleForm.appendChild(titleDiv);
     formDiv.appendChild(titleForm);
-    eventListenerEditTitle(item, titleForm);
+    eventListenerEditTitle(currentObjects, titleForm);
 
     let descriptionForm = document.createElement("form");
 
@@ -61,7 +62,7 @@ export let editItemFormLoad = function(item) {
     descriptionDiv.appendChild(editDescriptionButton);
     descriptionForm.appendChild(descriptionDiv);
     formDiv.appendChild(descriptionForm);
-    eventListenerEditDescription(item, descriptionForm);
+    eventListenerEditDescription(currentObjects, descriptionForm);
 
     let dueDateForm = document.createElement("form");
 
@@ -84,7 +85,7 @@ export let editItemFormLoad = function(item) {
     dueDateDiv.appendChild(editDueDateButton);
     dueDateForm.appendChild(dueDateDiv);
     formDiv.appendChild(dueDateForm);
-    eventListenerEditDueDate(item, dueDateForm);
+    eventListenerEditDueDate(currentObjects, dueDateForm);
 
     let priorityForm = document.createElement("form");
 
@@ -107,51 +108,55 @@ export let editItemFormLoad = function(item) {
     priorityDiv.appendChild(editPriorityButton);
     priorityForm.appendChild(priorityDiv);
     formDiv.appendChild(priorityForm);
-    eventListenerEditPriority(item, priorityForm);
+    eventListenerEditPriority(currentObjects, priorityForm);
 }
 
-function eventListenerItem(item, button) {
+function eventListenerItem(currentObjects, button) {
     button.addEventListener("click", () => {
-        itemLoad(item);
+        itemLoad(currentObjects);
     });
 }
 
-function eventListenerEditTitle(item, form) {
+function eventListenerEditTitle(currentObjects, form) {
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         let data = Object.fromEntries(new FormData(form).entries());
-        item.setTitle(data['title']);
+        currentObjects.getCurrentItem().setTitle(data['title']);
+        storeObjects(currentObjects);
 
-        itemLoad(item);
+        itemLoad(currentObjects);
     });
 }
 
-function eventListenerEditDescription(item, form) {
+function eventListenerEditDescription(currentObjects, form) {
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         let data = Object.fromEntries(new FormData(form).entries());
-        item.setDescription(data['description']);
+        currentObjects.getCurrentItem().setDescription(data['description']);
+        storeObjects(currentObjects);
 
-        itemLoad(item);
+        itemLoad(currentObjects);
     });
 }
 
-function eventListenerEditDueDate(item, form) {
+function eventListenerEditDueDate(currentObjects, form) {
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         let data = Object.fromEntries(new FormData(form).entries());
-        item.setDueDate(data['dueDate']);
+        currentObjects.getCurrentItem().setDueDate(data['dueDate']);
+        storeObjects(currentObjects);
 
-        itemLoad(item);
+        itemLoad(currentObjects);
     });
 }
 
-function eventListenerEditPriority(item, form) {
+function eventListenerEditPriority(currentObjects, form) {
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         let data = Object.fromEntries(new FormData(form).entries());
-        item.setPriority(data['priority']);
+        currentObjects.getCurrentItem().setPriority(data['priority']);
+        storeObjects(currentObjects);
 
-        itemLoad(item);
+        itemLoad(currentObjects);
     });
 }

@@ -1,6 +1,7 @@
 import { itemsLoad } from "./itemsDOM.js";
+import { storeObjects } from "./storeData.js";
 
-function header(project) {
+function header(currentObjects) {
     let navigation = document.querySelector("nav");
     navigation.replaceChildren();
     let itemsButton = document.createElement("button");
@@ -8,11 +9,11 @@ function header(project) {
     itemsButton.textContent = "Project";
     navigation.appendChild(itemsButton);
 
-    eventListenerProject(project, itemsButton);
+    eventListenerProject(currentObjects, itemsButton);
 }
 
-export let editProjectFormLoad = function(project) {
-    header(project);
+export let editProjectFormLoad = function(currentObjects) {
+    header(currentObjects);
 
     let formDiv = document.getElementById("content");
     formDiv.replaceChildren();
@@ -38,7 +39,7 @@ export let editProjectFormLoad = function(project) {
     nameDiv.appendChild(editNameButton);
     nameForm.appendChild(nameDiv);
     formDiv.appendChild(nameForm);
-    eventListenerEditName(project, nameForm);
+    eventListenerEditName(currentObjects, nameForm);
 
     let descriptionForm = document.createElement("form");
 
@@ -61,31 +62,33 @@ export let editProjectFormLoad = function(project) {
     descriptionDiv.appendChild(editDescriptionButton);
     descriptionForm.appendChild(descriptionDiv);
     formDiv.appendChild(descriptionForm);
-    eventListenerEditDescription(project, descriptionForm);
+    eventListenerEditDescription(currentObjects, descriptionForm);
 }
 
-function eventListenerProject(project, button) {
+function eventListenerProject(currentObjects, button) {
     button.addEventListener("click", () => {
-        itemsLoad(project);
+        itemsLoad(currentObjects);
     });
 }
 
-function eventListenerEditName(project, form) {
+function eventListenerEditName(currentObjects, form) {
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         let data = Object.fromEntries(new FormData(form).entries());
-        project.setName(data['name']);
+        currentObjects.getCurrentProject().setName(data['name']);
+        storeObjects(currentObjects);
 
-        itemsLoad(project);
+        itemsLoad(currentObjects);
     });
 }
 
-function eventListenerEditDescription(project, form) {
+function eventListenerEditDescription(currentObjects, form) {
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         let data = Object.fromEntries(new FormData(form).entries());
-        project.setDescription(data['description']);
+        currentObjects.getCurrentProject().setDescription(data['description']);
+        storeObjects(currentObjects);
 
-        itemsLoad(project);
+        itemsLoad(currentObjects);
     });
 }

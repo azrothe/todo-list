@@ -1,13 +1,14 @@
 import { itemsLoad } from "./itemsDOM.js";
 import { editItemFormLoad } from "./editItemDOM.js";
+import { storeObjects } from "./storeData.js";
 
-export let itemLoad = function(item) {
-    header(item);
-    content(item);
+export let itemLoad = function(currentObjects) {
+    header(currentObjects);
+    content(currentObjects);
     
 }
 
-function header(item) {
+function header(currentObjects) {
     let navigation = document.querySelector("nav");
     navigation.replaceChildren();
     let items = document.createElement("button");
@@ -27,17 +28,17 @@ function header(item) {
     deleteButton.textContent = "Delete Item";
     navigation.appendChild(deleteButton);
 
-    eventListenerItems(item, items);
-    eventListenerEdit(item, edit);
-    eventListenerToggle(item, toggle);
-    eventListenerDelete(item, deleteButton);
+    eventListenerItems(currentObjects, items);
+    eventListenerEdit(currentObjects, edit);
+    eventListenerToggle(currentObjects, toggle);
+    eventListenerDelete(currentObjects, deleteButton);
 }
 
-let content = function(item) {
+let content = function(currentObjects) {
     let itemDiv = document.getElementById("content");
     itemDiv.replaceChildren();
     let titleItem = document.createElement("h1");
-    titleItem.textContent = `Todo list item ${item.getTitle()}`;
+    titleItem.textContent = `Todo list item ${currentObjects.getCurrentItem().getTitle()}`;
     itemDiv.appendChild(titleItem);
     
     let singleItemDiv = document.createElement("div");
@@ -47,11 +48,11 @@ let content = function(item) {
     let dueDate = document.createElement("p");
     let priority = document.createElement("p");
     let isComplete = document.createElement("p");
-    title.textContent = `Title: ${item.getTitle()}`;
-    description.textContent = `Description: ${item.getDescription()}`;
-    dueDate.textContent = `Due Date: ${item.getDueDate()}`;
-    priority.textContent = `Priority: ${item.getPriority()}`;
-    isComplete.textContent = `Completed: ${item.getIsComplete()}`;
+    title.textContent = `Title: ${currentObjects.getCurrentItem().getTitle()}`;
+    description.textContent = `Description: ${currentObjects.getCurrentItem().getDescription()}`;
+    dueDate.textContent = `Due Date: ${currentObjects.getCurrentItem().getDueDate()}`;
+    priority.textContent = `Priority: ${currentObjects.getCurrentItem().getPriority()}`;
+    isComplete.textContent = `Completed: ${currentObjects.getCurrentItem().getIsComplete()}`;
     singleItemDiv.appendChild(title);
     singleItemDiv.appendChild(description);
     singleItemDiv.appendChild(dueDate);
@@ -61,29 +62,30 @@ let content = function(item) {
 
 }
 
-function eventListenerItems(item, button) {
+function eventListenerItems(currentObjects, button) {
     button.addEventListener("click", () => {
-        itemsLoad(item.getProject());
+        itemsLoad(currentObjects);
     });
 }
 
-function eventListenerEdit(item, button) {
+function eventListenerEdit(currentObjects, button) {
     button.addEventListener("click", () => {
-        editItemFormLoad(item);
+        editItemFormLoad(currentObjects);
     });
 }
 
-function eventListenerToggle(item, button) {
+function eventListenerToggle(currentObjects, button) {
     button.addEventListener("click", () => {
-        item.toggleIsComplete();
-        itemLoad(item);
+        currentObjects.getCurrentItem().toggleIsComplete();
+        itemLoad(currentObjects);
     });
 }
 
-function eventListenerDelete(item, button) {
+function eventListenerDelete(currentObjects, button) {
     button.addEventListener("click", () => {
-        let project = item.getProject();
-        project.deleteItem(item);
-        itemsLoad(project);
+        currentObjects.getCurrentProject().deleteItem(currentObjects.getCurrentItem());
+        storeObjects(currentObjects);
+
+        itemsLoad(currentObjects);
     });
 }

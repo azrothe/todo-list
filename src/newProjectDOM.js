@@ -1,7 +1,8 @@
 import { Project } from "./project.js";
 import { projectsLoad } from "./projectsDOM.js";
+import { storeObjects } from "./storeData.js";
 
-function header(projects) {
+function header(currentObjects) {
     let navigation = document.querySelector("nav");
     navigation.replaceChildren();
     let project = document.createElement("button");
@@ -9,11 +10,11 @@ function header(projects) {
     project.textContent = "Projects";
     navigation.appendChild(project);
 
-    eventListenerProjects(projects, project);
+    eventListenerProjects(currentObjects, project);
 }
 
-export let newProjectFormLoad = function(projects) {
-    header(projects);
+export let newProjectFormLoad = function(currentObjects) {
+    header(currentObjects);
 
     let formDiv = document.getElementById("content");
     formDiv.replaceChildren();
@@ -55,22 +56,23 @@ export let newProjectFormLoad = function(projects) {
     form.appendChild(submissionDiv);
 
     formDiv.appendChild(form);
-    eventListenerAddProject(projects, form);
+    eventListenerAddProject(currentObjects, form);
 }
 
-function eventListenerProjects(projects, button) {
+function eventListenerProjects(currentObjects, button) {
     button.addEventListener("click", () => {
-        projectsLoad(projects);
+        projectsLoad(currentObjects);
     });
 }
 
-function eventListenerAddProject(projects, form) {
+function eventListenerAddProject(currentObjects, form) {
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         let data = Object.fromEntries(new FormData(form).entries());
-        let newProject = new Project(data['name'], data['description'], projects);
-        projects.addProject(newProject);
+        let newProject = new Project(data['name'], data['description']);
+        currentObjects.getCurrentProjects().addProject(newProject);
+        storeObjects(currentObjects);
 
-        projectsLoad(projects);
+        projectsLoad(currentObjects);
     });
 }

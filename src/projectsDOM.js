@@ -1,13 +1,13 @@
 import { itemsLoad } from "./itemsDOM.js";
 import { newProjectFormLoad } from "./newProjectDOM.js";
 
-export let projectsLoad = function(projects) {
-    header(projects);
-    content(projects);
+export let projectsLoad = function(currentObjects) {
+    header(currentObjects);
+    content(currentObjects);
     
 }
 
-function header(projects) {
+function header(currentObjects) {
     let navigation = document.querySelector("nav");
     navigation.replaceChildren();
     let newProject = document.createElement("button");
@@ -15,16 +15,17 @@ function header(projects) {
     newProject.textContent = "New Project";
     navigation.appendChild(newProject);
 
-    eventListenerNewProject(projects, newProject);
+    currentObjects.setCurrentProject(newProject);
+    eventListenerNewProject(currentObjects, newProject);
 }
 
-function content(projects) {
+function content(currentObjects) {
     let projectsDiv = document.getElementById("content");
     projectsDiv.replaceChildren();
     let title = document.createElement("h1");
     title.textContent = "Your Projects";
     projectsDiv.appendChild(title);
-    for (let project of projects.getProjects()) {
+    for (let project of currentObjects.getCurrentProjects().getProjects()) {
         let projectDiv = document.createElement("div");
         projectDiv.classList.add("project-div");
         let name = document.createElement("p");
@@ -35,18 +36,19 @@ function content(projects) {
         projectDiv.appendChild(description);
         projectsDiv.appendChild(projectDiv);
 
-        eventListenerProject(project, projectDiv);
+        currentObjects.setCurrentProject(project);
+        eventListenerProject(currentObjects, projectDiv);
     }
 }
 
-function eventListenerProject(project, projectDiv) {
+function eventListenerProject(currentObjects, projectDiv) {
     projectDiv.addEventListener("click", () => {
-        itemsLoad(project);
+        itemsLoad(currentObjects);
     });
 }
 
-function eventListenerNewProject(projects, newProject) {
+function eventListenerNewProject(currentObjects, newProject) {
     newProject.addEventListener("click", () => {
-        newProjectFormLoad(projects);
+        newProjectFormLoad(currentObjects);
     });
 }

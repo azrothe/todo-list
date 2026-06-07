@@ -2,13 +2,14 @@ import { newItemFormLoad } from "./newItemDOM.js";
 import { projectsLoad } from "./projectsDOM.js";
 import { itemLoad } from "./itemDOM.js";
 import { editProjectFormLoad } from "./editProjectDOM.js";
+import { storeObjects } from "./storeData.js";
 
-export let itemsLoad = function(project) {
-    header(project);
-    content(project);
+export let itemsLoad = function(currentObjects) {
+    header(currentObjects);
+    content(currentObjects);
 }
 
-function header(project) {
+function header(currentObjects) {
     let navigation = document.querySelector("nav");
     navigation.replaceChildren();
     let projects = document.createElement("button");
@@ -28,19 +29,19 @@ function header(project) {
     deleteButton.textContent = "Delete Project";
     navigation.appendChild(deleteButton);
 
-    eventListenerProjects(project, projects);
-    eventListenerNewItem(project, newItem);
-    eventListenerEditProject(project, edit);
-    eventListenerDelete(project, deleteButton);
+    eventListenerProjects(currentObjects, projects);
+    eventListenerNewItem(currentObjects, newItem);
+    eventListenerEditProject(currentObjects, edit);
+    eventListenerDelete(currentObjects, deleteButton);
 }
 
-let content = function(project) {
+let content = function(currentObjects) {
     let itemsDiv = document.getElementById("content");
     itemsDiv.replaceChildren();
     let title = document.createElement("h1");
-    title.textContent = `Todo list items in ${project.getName()}`;
+    title.textContent = `Todo list items in ${currentObjects.getCurrentProject().getName()}`;
     itemsDiv.appendChild(title);
-    for (let item of project.getTodoItems()) {
+    for (let item of currentObjects.getCurrentProject().getTodoItems()) {
         let itemDiv = document.createElement("div");
         itemDiv.classList.add("item-div");
         let title = document.createElement("p");
@@ -51,38 +52,41 @@ let content = function(project) {
         itemDiv.appendChild(dueDate);
         itemsDiv.appendChild(itemDiv);
 
-        eventListenerItem(item, itemDiv);
+        currentObjects.setCurrentItem(item);
+        eventListenerItem(currentObjects, itemDiv);
     }
 }
 
-function eventListenerItem(item, itemDiv) {
+function eventListenerItem(currentObjects, itemDiv) {
     itemDiv.addEventListener("click", () => {
-        itemLoad(item);
+        itemLoad(currentObjects);
     });
 }
 
-function eventListenerProjects(project, button) {
+function eventListenerProjects(currentObjects, button) {
     button.addEventListener("click", () => {
-        projectsLoad(project.getProjects());
+        projectsLoad(currentObjects);
     });
 }
 
-function eventListenerNewItem(project, newItem) {
+function eventListenerNewItem(currentObjects, newItem) {
     newItem.addEventListener("click", () => {
-        newItemFormLoad(project);
+        newItemFormLoad(currentObjects);
     });
 }
 
-function eventListenerEditProject(project, button) {
+function eventListenerEditProject(currentObjects, button) {
     button.addEventListener("click", () => {
-        editProjectFormLoad(project);
+        editProjectFormLoad(currentObjects);
     });
 }
 
-function eventListenerDelete(project, button) {
+function eventListenerDelete(currentObjects, button) {
     button.addEventListener("click", () => {
-        let projects = project.getProjects();
-        projects.deleteProject(project);
-        projectsLoad(projects);
+        let projects = currentObjects.getCurrentProjects();
+        projects.deleteProject(currentObjects.getCurrentProject());
+        storeObjects(currentObjects);
+
+        projectsLoad(currentObjects);
     });
 }

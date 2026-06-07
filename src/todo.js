@@ -1,11 +1,10 @@
 export class Todo {
     isComplete = false;
-    constructor(title, description, dueDate, priority, project) {
+    constructor(title, description, dueDate, priority) {
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;
         this.priority = priority;
-        this.project = project;
     }
 
     getTitle() {
@@ -28,10 +27,6 @@ export class Todo {
         return this.isComplete;
     }
 
-    getProject() {
-        return this.project;
-    }
-
     setTitle(title) {
         this.title = title;
     }
@@ -50,10 +45,6 @@ export class Todo {
 
     setIsComplete(isComplete) {
         this.isComplete = isComplete;
-    }
-
-    setProject(project) {
-        this.project = project;
     }
 
     toggleIsComplete(isComplete) {
