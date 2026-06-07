@@ -29,13 +29,14 @@ let content = function(project) {
     itemsDiv.replaceChildren();
     let title = document.createElement("h1");
     title.textContent = `Todo list items in ${project.getName()}`;
+    itemsDiv.appendChild(title);
     for (let item of project.getTodoItems()) {
         let itemDiv = document.createElement("div");
         itemDiv.classList.add("item-div");
         let title = document.createElement("p");
         let dueDate = document.createElement("p");
-        title.textContent = item.getTitle();
-        dueDate.textContent = item.getDueDate();
+        title.textContent = `Title: ${item.getTitle()}`;
+        dueDate.textContent = `Due Date: ${item.getDueDate()}`;
         itemDiv.appendChild(title);
         itemDiv.appendChild(dueDate);
         itemsDiv.appendChild(itemDiv);

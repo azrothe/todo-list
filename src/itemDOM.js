@@ -22,6 +22,7 @@ let content = function(item) {
     itemDiv.replaceChildren();
     let titleItem = document.createElement("h1");
     titleItem.textContent = `Todo list item ${item.getTitle()}`;
+    itemDiv.appendChild(titleItem);
     
     let singleItemDiv = document.createElement("div");
     singleItemDiv.classList.add("single-item-div");
@@ -30,11 +31,11 @@ let content = function(item) {
     let dueDate = document.createElement("p");
     let priority = document.createElement("p");
     let isComplete = document.createElement("p");
-    title.textContent = item.getTitle();
-    description.textContent = item.getDescription();
-    dueDate.textContent = item.getDueDate();
-    priority.textContent = item.getPriority();
-    isComplete.textContent = item.getIsComplete();
+    title.textContent = `Title: ${item.getTitle()}`;
+    description.textContent = `Description: ${item.getDescription()}`;
+    dueDate.textContent = `Due Date: ${item.getDueDate()}`;
+    priority.textContent = `Priority: ${item.getPriority()}`;
+    isComplete.textContent = `Completed: ${item.getIsComplete()}`;
     singleItemDiv.appendChild(title);
     singleItemDiv.appendChild(description);
     singleItemDiv.appendChild(dueDate);
