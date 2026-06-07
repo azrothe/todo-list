@@ -1,4 +1,5 @@
 import { itemsLoad } from "./itemsDOM.js";
+import { editItemFormLoad } from "./editItemDOM.js";
 
 export let itemLoad = function(item) {
     header(item);
@@ -13,8 +14,18 @@ function header(item) {
     items.id = items;
     items.textContent = "Items";
     navigation.appendChild(items);
+    let edit = document.createElement("button");
+    edit.id = "edit-items";
+    edit.textContent = "Edit";
+    navigation.appendChild(edit);
+    let toggle = document.createElement("button");
+    toggle.id = "toggle-items";
+    toggle.textContent = "Toggle Completion";
+    navigation.appendChild(toggle);
 
     eventListenerItems(item, items);
+    eventListenerEdit(item, edit);
+    eventListenerToggle(item, toggle);
 }
 
 let content = function(item) {
@@ -48,5 +59,23 @@ let content = function(item) {
 function eventListenerItems(item, button) {
     button.addEventListener("click", () => {
         itemsLoad(item.getProject());
+    });
+}
+
+function eventListenerEdit(item, button) {
+    button.addEventListener("click", () => {
+        editItemFormLoad(item);
+    });
+}
+
+function eventListenerToggle(item, button) {
+    button.addEventListener("click", () => {
+        if (item.getIsComplete()) {
+            item.setIsComplete(false);
+        }
+        else {
+            item.setIsComplete(true);
+        }
+        itemLoad(item);
     });
 }

@@ -24,7 +24,7 @@ export let newItemFormLoad = function(project) {
     form.id = "new-item-form";
 
     let titleDiv = document.createElement("div");
-    titleDiv.classList.add("new-project-title");
+    titleDiv.classList.add("new-item-title");
     let titleLabel = document.createElement("label");
     titleLabel.for = "title";
     titleDiv.appendChild(titleLabel);
@@ -36,7 +36,7 @@ export let newItemFormLoad = function(project) {
     form.appendChild(titleDiv);
 
     let descriptionDiv = document.createElement("div");
-    descriptionDiv.classList.add("new-project-description");
+    descriptionDiv.classList.add("new-item-description");
     let descriptionLabel = document.createElement("label");
     descriptionLabel.for = "description";
     descriptionDiv.appendChild(descriptionLabel);
@@ -48,7 +48,7 @@ export let newItemFormLoad = function(project) {
     form.appendChild(descriptionDiv);
 
     let dueDateDiv = document.createElement("div");
-    dueDateDiv.classList.add("new-project-dueDate");
+    dueDateDiv.classList.add("new-item-dueDate");
     let dueDateLabel = document.createElement("label");
     dueDateLabel.for = "dueDate";
     dueDateDiv.appendChild(dueDateLabel);
@@ -60,7 +60,7 @@ export let newItemFormLoad = function(project) {
     form.appendChild(dueDateDiv);
 
     let priorityDiv = document.createElement("div");
-    priorityDiv.classList.add("new-project-priority");
+    priorityDiv.classList.add("new-item-priority");
     let priorityLabel = document.createElement("label");
     priorityLabel.for = "priority";
     priorityDiv.appendChild(priorityLabel);
