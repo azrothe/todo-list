@@ -1,11 +1,16 @@
 export class Project {
     todoItems = [];
-    constructor(name) {
+    constructor(name, shortDescription) {
         this.name = name;
+        this.description = shortDescription;
     }
 
     getName() {
         return this.name;
+    }
+
+    getDescription() {
+        return this.description;
     }
 
     getTodoItems() {
@@ -14,6 +19,10 @@ export class Project {
 
     setName(name) {
         this.name = name;
+    }
+
+    setDescription(description) {
+        this.description = description;
     }
 
     addItem(item) {
