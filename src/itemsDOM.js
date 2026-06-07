@@ -1,11 +1,11 @@
 import { newItemFormLoad } from "./newItemDOM.js";
 import { projectsLoad } from "./projectsDOM.js";
 import { itemLoad } from "./itemDOM.js";
+import { editProjectFormLoad } from "./editProjectDOM.js";
 
 export let itemsLoad = function(project) {
     header(project);
     content(project);
-    
 }
 
 function header(project) {
@@ -19,9 +19,14 @@ function header(project) {
     newItem.id = "new-item";
     newItem.textContent = "New Item";
     navigation.appendChild(newItem);
+    let edit = document.createElement("button");
+    edit.id = "edit-project";
+    edit.textContent = "Edit Project";
+    navigation.appendChild(edit);
 
     eventListenerProjects(project, projects);
     eventListenerNewItem(project, newItem);
+    eventListenerEditProject(project, edit);
 }
 
 let content = function(project) {
@@ -60,5 +65,11 @@ function eventListenerProjects(project, button) {
 function eventListenerNewItem(project, newItem) {
     newItem.addEventListener("click", () => {
         newItemFormLoad(project);
+    });
+}
+
+function eventListenerEditProject(project, button) {
+    button.addEventListener("click", () => {
+        editProjectFormLoad(project);
     });
 }
