@@ -1,5 +1,6 @@
 import { newItemFormLoad } from "./newItemDOM.js";
 import { projectsLoad } from "./projectsDOM.js";
+import { itemLoad } from "./itemDOM.js";
 
 export let itemsLoad = function(project) {
     header(project);
@@ -32,22 +33,21 @@ let content = function(project) {
         let itemDiv = document.createElement("div");
         itemDiv.classList.add("item-div");
         let title = document.createElement("p");
-        let description = document.createElement("p");
         let dueDate = document.createElement("p");
-        let priority = document.createElement("p");
-        let isComplete = document.createElement("p");
         title.textContent = item.getTitle();
-        description.textContent = item.getDescription();
         dueDate.textContent = item.getDueDate();
-        priority.textContent = item.getPriority();
-        isComplete.textContent = item.getIsComplete();
         itemDiv.appendChild(title);
-        itemDiv.appendChild(description);
         itemDiv.appendChild(dueDate);
-        itemDiv.appendChild(priority);
-        itemDiv.appendChild(isComplete);
         itemsDiv.appendChild(itemDiv);
+
+        eventListenerItem(item, itemDiv);
     }
+}
+
+function eventListenerItem(item, itemDiv) {
+    itemDiv.addEventListener("click", () => {
+        itemLoad(item);
+    });
 }
 
 function eventListenerProjects(project, button) {
