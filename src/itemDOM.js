@@ -22,10 +22,15 @@ function header(item) {
     toggle.id = "toggle-items";
     toggle.textContent = "Toggle Completion";
     navigation.appendChild(toggle);
+    let deleteButton = document.createElement("button");
+    deleteButton.id = "delete-item";
+    deleteButton.textContent = "Delete Item";
+    navigation.appendChild(deleteButton);
 
     eventListenerItems(item, items);
     eventListenerEdit(item, edit);
     eventListenerToggle(item, toggle);
+    eventListenerDelete(item, deleteButton);
 }
 
 let content = function(item) {
@@ -77,5 +82,13 @@ function eventListenerToggle(item, button) {
             item.setIsComplete(true);
         }
         itemLoad(item);
+    });
+}
+
+function eventListenerDelete(item, button) {
+    button.addEventListener("click", () => {
+        let project = item.getProject();
+        project.deleteItem(item);
+        itemsLoad(project);
     });
 }

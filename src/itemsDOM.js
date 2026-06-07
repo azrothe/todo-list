@@ -23,10 +23,15 @@ function header(project) {
     edit.id = "edit-project";
     edit.textContent = "Edit Project";
     navigation.appendChild(edit);
+    let deleteButton = document.createElement("button");
+    deleteButton.id = "delete-item";
+    deleteButton.textContent = "Delete Project";
+    navigation.appendChild(deleteButton);
 
     eventListenerProjects(project, projects);
     eventListenerNewItem(project, newItem);
     eventListenerEditProject(project, edit);
+    eventListenerDelete(project, deleteButton);
 }
 
 let content = function(project) {
@@ -71,5 +76,13 @@ function eventListenerNewItem(project, newItem) {
 function eventListenerEditProject(project, button) {
     button.addEventListener("click", () => {
         editProjectFormLoad(project);
+    });
+}
+
+function eventListenerDelete(project, button) {
+    button.addEventListener("click", () => {
+        let projects = project.getProjects();
+        projects.deleteProject(project);
+        projectsLoad(projects);
     });
 }
