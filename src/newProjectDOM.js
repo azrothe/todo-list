@@ -1,0 +1,57 @@
+import { Project } from "./project.js";
+import { projectsLoad } from "./projectsDOM.js";
+
+export let newProjectFormLoad = function(projects) {
+    let formDiv = document.getElementById("content");
+    formDiv.replaceChildren();
+
+    let form = document.createElement("form");
+    form.method = "post";
+    form.id = "new-project-form";
+
+    let nameDiv = document.createElement("div");
+    nameDiv.classList.add("new-project-name");
+    let nameLabel = document.createElement("label");
+    nameLabel.for = "name";
+    nameDiv.appendChild(nameLabel);
+    let nameInput = document.createElement("input");
+    nameInput.type = "text";
+    nameInput.id = "name";
+    nameInput.name = "name";
+    nameDiv.appendChild(nameInput);
+    form.appendChild(nameDiv);
+
+    let descriptionDiv = document.createElement("div");
+    descriptionDiv.classList.add("new-project-description");
+    let descriptionLabel = document.createElement("label");
+    descriptionLabel.for = "description";
+    descriptionDiv.appendChild(descriptionLabel);
+    let descriptionInput = document.createElement("input");
+    descriptionInput.type = "text";
+    descriptionInput.id = "description";
+    descriptionInput.name = "description";
+    descriptionDiv.appendChild(descriptionInput);
+    form.appendChild(descriptionDiv);
+
+    let submissionDiv = document.createElement("div");
+    submissionDiv.classList.add("new-project-submission");
+    let submissionButton = document.createElement("button");
+    submissionButton.textContent = "Add Project";
+    submissionButton.type = "submit";
+    submissionDiv.appendChild(submissionButton);
+    form.appendChild(submissionDiv);
+
+    formDiv.appendChild(form);
+    eventListenerAddProject(projects, form);
+}
+
+function eventListenerAddProject(projects, form) {
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        let data = Object.fromEntries(new FormData(form).entries());
+        let newProject = new Project(data['name'], data['description']);
+        projects.addProject(newProject);
+
+        projectsLoad(projects);
+    });
+}
