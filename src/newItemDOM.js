@@ -93,7 +93,7 @@ function eventListenerAddItem(project, form) {
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         let data = Object.fromEntries(new FormData(form).entries());
-        let newItem = new Todo(data['title'], data['description'], data['dueDate'], data['priority'], false, project);
+        let newItem = new Todo(data['title'], data['description'], data['dueDate'], data['priority'], project);
         project.addItem(newItem);
 
         itemsLoad(project);
