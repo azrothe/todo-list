@@ -68,7 +68,7 @@ function eventListenerAddProject(projects, form) {
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         let data = Object.fromEntries(new FormData(form).entries());
-        let newProject = new Project(data['name'], data['description']);
+        let newProject = new Project(data['name'], data['description'], projects);
         projects.addProject(newProject);
 
         projectsLoad(projects);
