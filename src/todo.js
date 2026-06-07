@@ -55,4 +55,13 @@ export class Todo {
     setProject(project) {
         this.project = project;
     }
+
+    toggleIsComplete(isComplete) {
+        if (this.isComplete) {
+            this.isComplete = false;
+        }
+        else {
+            this.isComplete = true;
+        }
+    }
 }

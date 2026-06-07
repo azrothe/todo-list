@@ -75,12 +75,7 @@ function eventListenerEdit(item, button) {
 
 function eventListenerToggle(item, button) {
     button.addEventListener("click", () => {
-        if (item.getIsComplete()) {
-            item.setIsComplete(false);
-        }
-        else {
-            item.setIsComplete(true);
-        }
+        item.toggleIsComplete();
         itemLoad(item);
     });
 }
