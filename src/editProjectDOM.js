@@ -4,6 +4,9 @@ import { storeObjects } from "./storeData.js";
 function header(currentObjects) {
     let navigation = document.querySelector("nav");
     navigation.replaceChildren();
+    let header = document.createElement("h1");
+    header.textContent = "Todo"
+    navigation.appendChild(header);
     let itemsButton = document.createElement("button");
     itemsButton.id = "items";
     itemsButton.textContent = "Project";
@@ -22,6 +25,7 @@ export let editProjectFormLoad = function(currentObjects) {
 
     nameForm.method = "post";
     nameForm.id = "edit-item-name-form";
+    nameForm.classList.add("wide-form");
 
     let nameDiv = document.createElement("div");
     nameDiv.classList.add("edit-item-name");
@@ -46,6 +50,7 @@ export let editProjectFormLoad = function(currentObjects) {
 
     descriptionForm.method = "post";
     descriptionForm.id = "edit-item-description-form";
+    descriptionForm.classList.add("wide-form");
 
     let descriptionDiv = document.createElement("div");
     descriptionDiv.classList.add("edit-item-description");

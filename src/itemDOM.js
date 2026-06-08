@@ -11,13 +11,16 @@ export let itemLoad = function(currentObjects) {
 function header(currentObjects) {
     let navigation = document.querySelector("nav");
     navigation.replaceChildren();
+    let header = document.createElement("h1");
+    header.textContent = "Todo"
+    navigation.appendChild(header);
     let items = document.createElement("button");
     items.id = items;
     items.textContent = "Items";
     navigation.appendChild(items);
     let edit = document.createElement("button");
     edit.id = "edit-items";
-    edit.textContent = "Edit";
+    edit.textContent = "Edit Item";
     navigation.appendChild(edit);
     let toggle = document.createElement("button");
     toggle.id = "toggle-items";
@@ -35,29 +38,32 @@ function header(currentObjects) {
 }
 
 let content = function(currentObjects) {
-    let itemDiv = document.getElementById("content");
-    itemDiv.replaceChildren();
+    let content = document.getElementById("content");
+    content.replaceChildren();
     let titleItem = document.createElement("h1");
     titleItem.textContent = `Todo list item ${currentObjects.getCurrentItem().getTitle()}`;
-    itemDiv.appendChild(titleItem);
+    content.appendChild(titleItem);
+    let itemDiv = document.createElement("div");
+    itemDiv.classList.add("item-expanded-div");
+    content.appendChild(itemDiv);
     
     let singleItemDiv = document.createElement("div");
     singleItemDiv.classList.add("single-item-div");
     let title = document.createElement("p");
-    let description = document.createElement("p");
     let dueDate = document.createElement("p");
     let priority = document.createElement("p");
     let isComplete = document.createElement("p");
+    let description = document.createElement("p");
     title.textContent = `Title: ${currentObjects.getCurrentItem().getTitle()}`;
-    description.textContent = `Description: ${currentObjects.getCurrentItem().getDescription()}`;
     dueDate.textContent = `Due Date: ${currentObjects.getCurrentItem().getDueDate()}`;
     priority.textContent = `Priority: ${currentObjects.getCurrentItem().getPriority()}`;
     isComplete.textContent = `Completed: ${currentObjects.getCurrentItem().getIsComplete()}`;
+    description.textContent = `Description: ${currentObjects.getCurrentItem().getDescription()}`;
     singleItemDiv.appendChild(title);
-    singleItemDiv.appendChild(description);
     singleItemDiv.appendChild(dueDate);
     singleItemDiv.appendChild(priority);
     singleItemDiv.appendChild(isComplete);
+    singleItemDiv.appendChild(description);
     itemDiv.appendChild(singleItemDiv);
 
 }

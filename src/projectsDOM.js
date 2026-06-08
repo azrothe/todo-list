@@ -10,6 +10,9 @@ export let projectsLoad = function(currentObjects) {
 function header(currentObjects) {
     let navigation = document.querySelector("nav");
     navigation.replaceChildren();
+    let header = document.createElement("h1");
+    header.textContent = "Todo"
+    navigation.appendChild(header);
     let newProject = document.createElement("button");
     newProject.id = "new-project";
     newProject.textContent = "New Project";
@@ -20,11 +23,14 @@ function header(currentObjects) {
 }
 
 function content(currentObjects) {
-    let projectsDiv = document.getElementById("content");
-    projectsDiv.replaceChildren();
+    let content = document.getElementById("content");
+    content.replaceChildren();
     let title = document.createElement("h1");
     title.textContent = "Your Projects";
-    projectsDiv.appendChild(title);
+    content.appendChild(title);
+    let projectsDiv = document.createElement("div");
+    projectsDiv.classList.add("projects-div");
+    content.appendChild(projectsDiv);
     for (let project of currentObjects.getCurrentProjects().getProjects()) {
         let projectDiv = document.createElement("div");
         projectDiv.classList.add("project-div");

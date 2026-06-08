@@ -4,6 +4,9 @@ import { storeObjects } from "./storeData.js";
 function header(currentObjects) {
     let navigation = document.querySelector("nav");
     navigation.replaceChildren();
+    let header = document.createElement("h1");
+    header.textContent = "Todo"
+    navigation.appendChild(header);
     let itemButton = document.createElement("button");
     itemButton.id = "item";
     itemButton.textContent = "Item";
@@ -22,6 +25,7 @@ export let editItemFormLoad = function(currentObjects) {
 
     titleForm.method = "post";
     titleForm.id = "edit-item-title-form";
+    titleForm.classList.add("wide-form");
 
     let titleDiv = document.createElement("div");
     titleDiv.classList.add("edit-item-title");
@@ -46,6 +50,7 @@ export let editItemFormLoad = function(currentObjects) {
 
     descriptionForm.method = "post";
     descriptionForm.id = "edit-item-description-form";
+    descriptionForm.classList.add("wide-form");
 
     let descriptionDiv = document.createElement("div");
     descriptionDiv.classList.add("edit-item-description");
@@ -70,6 +75,7 @@ export let editItemFormLoad = function(currentObjects) {
 
     dueDateForm.method = "post";
     dueDateForm.id = "edit-item-due-form";
+    dueDateForm.classList.add("wide-form");
 
     let dueDateDiv = document.createElement("div");
     dueDateDiv.classList.add("edit-item-dueDate");
@@ -94,6 +100,7 @@ export let editItemFormLoad = function(currentObjects) {
 
     priorityForm.method = "post";
     priorityForm.id = "edit-item-priority-form";
+    priorityForm.classList.add("wide-form");
 
     let priorityDiv = document.createElement("div");
     priorityDiv.classList.add("edit-item-priority");

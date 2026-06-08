@@ -12,6 +12,9 @@ export let itemsLoad = function(currentObjects) {
 function header(currentObjects) {
     let navigation = document.querySelector("nav");
     navigation.replaceChildren();
+    let header = document.createElement("h1");
+    header.textContent = "Todo"
+    navigation.appendChild(header);
     let projects = document.createElement("button");
     projects.id = projects;
     projects.textContent = "Projects";
@@ -36,11 +39,14 @@ function header(currentObjects) {
 }
 
 let content = function(currentObjects) {
-    let itemsDiv = document.getElementById("content");
-    itemsDiv.replaceChildren();
+    let content = document.getElementById("content");
+    content.replaceChildren();
     let title = document.createElement("h1");
     title.textContent = `Todo list items in ${currentObjects.getCurrentProject().getName()}`;
-    itemsDiv.appendChild(title);
+    content.appendChild(title);
+    let itemsDiv = document.createElement("div");
+    itemsDiv.classList.add("items-div");
+    content.appendChild(itemsDiv);
     for (let item of currentObjects.getCurrentProject().getTodoItems()) {
         let itemDiv = document.createElement("div");
         itemDiv.classList.add("item-div");

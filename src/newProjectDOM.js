@@ -5,6 +5,9 @@ import { storeObjects } from "./storeData.js";
 function header(currentObjects) {
     let navigation = document.querySelector("nav");
     navigation.replaceChildren();
+    let header = document.createElement("h1");
+    header.textContent = "Todo"
+    navigation.appendChild(header);
     let project = document.createElement("button");
     project.id = "projects";
     project.textContent = "Projects";
