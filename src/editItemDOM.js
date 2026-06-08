@@ -26,7 +26,7 @@ export let editItemFormLoad = function(currentObjects) {
     let titleDiv = document.createElement("div");
     titleDiv.classList.add("edit-item-title");
     let titleLabel = document.createElement("label");
-    titleLabel.for = "title";
+    titleLabel.htmlFor = "title";
     titleLabel.textContent = "Title";
     titleDiv.appendChild(titleLabel);
     let titleInput = document.createElement("input");
@@ -50,7 +50,7 @@ export let editItemFormLoad = function(currentObjects) {
     let descriptionDiv = document.createElement("div");
     descriptionDiv.classList.add("edit-item-description");
     let descriptionLabel = document.createElement("label");
-    descriptionLabel.for = "description";
+    descriptionLabel.htmlFor = "description";
     descriptionLabel.textContent = "Description";
     descriptionDiv.appendChild(descriptionLabel);
     let descriptionInput = document.createElement("input");
@@ -74,7 +74,7 @@ export let editItemFormLoad = function(currentObjects) {
     let dueDateDiv = document.createElement("div");
     dueDateDiv.classList.add("edit-item-dueDate");
     let dueDateLabel = document.createElement("label");
-    dueDateLabel.for = "dueDate";
+    dueDateLabel.htmlFor = "dueDate";
     dueDateLabel.textContent = "Due Date";
     dueDateDiv.appendChild(dueDateLabel);
     let dueDateInput = document.createElement("input");
@@ -98,7 +98,7 @@ export let editItemFormLoad = function(currentObjects) {
     let priorityDiv = document.createElement("div");
     priorityDiv.classList.add("edit-item-priority");
     let priorityLabel = document.createElement("label");
-    priorityLabel.for = "priority";
+    priorityLabel.htmlFor = "priority";
     priorityLabel.textContent = "Priority";
     priorityDiv.appendChild(priorityLabel);
     let priorityInput = document.createElement("input");

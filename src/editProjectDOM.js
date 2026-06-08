@@ -26,7 +26,7 @@ export let editProjectFormLoad = function(currentObjects) {
     let nameDiv = document.createElement("div");
     nameDiv.classList.add("edit-item-name");
     let nameLabel = document.createElement("label");
-    nameLabel.for = "name";
+    nameLabel.htmlFor = "name";
     nameLabel.textContent = "Name";
     nameDiv.appendChild(nameLabel);
     let nameInput = document.createElement("input");
@@ -50,7 +50,7 @@ export let editProjectFormLoad = function(currentObjects) {
     let descriptionDiv = document.createElement("div");
     descriptionDiv.classList.add("edit-item-description");
     let descriptionLabel = document.createElement("label");
-    descriptionLabel.for = "description";
+    descriptionLabel.htmlFor = "description";
     descriptionLabel.textContent = "Description";
     descriptionDiv.appendChild(descriptionLabel);
     let descriptionInput = document.createElement("input");
