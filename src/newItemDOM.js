@@ -28,6 +28,7 @@ export let newItemFormLoad = function(currentObjects) {
     titleDiv.classList.add("new-item-title");
     let titleLabel = document.createElement("label");
     titleLabel.htmlFor = "title";
+    titleLabel.textContent = "Title";
     titleDiv.appendChild(titleLabel);
     let titleInput = document.createElement("input");
     titleInput.type = "text";
@@ -40,6 +41,7 @@ export let newItemFormLoad = function(currentObjects) {
     descriptionDiv.classList.add("new-item-description");
     let descriptionLabel = document.createElement("label");
     descriptionLabel.htmlFor = "description";
+    descriptionLabel.textContent = "Description";
     descriptionDiv.appendChild(descriptionLabel);
     let descriptionInput = document.createElement("input");
     descriptionInput.type = "text";
@@ -52,6 +54,7 @@ export let newItemFormLoad = function(currentObjects) {
     dueDateDiv.classList.add("new-item-dueDate");
     let dueDateLabel = document.createElement("label");
     dueDateLabel.htmlFor = "dueDate";
+    dueDateLabel.textContent = "Due Date";
     dueDateDiv.appendChild(dueDateLabel);
     let dueDateInput = document.createElement("input");
     dueDateInput.type = "text";
@@ -64,6 +67,7 @@ export let newItemFormLoad = function(currentObjects) {
     priorityDiv.classList.add("new-item-priority");
     let priorityLabel = document.createElement("label");
     priorityLabel.htmlFor = "priority";
+    priorityLabel.textContent = "Priority";
     priorityDiv.appendChild(priorityLabel);
     let priorityInput = document.createElement("input");
     priorityInput.type = "text";

@@ -27,6 +27,7 @@ export let newProjectFormLoad = function(currentObjects) {
     nameDiv.classList.add("new-project-name");
     let nameLabel = document.createElement("label");
     nameLabel.htmlFor = "name";
+    nameLabel.textContent = "Name";
     nameDiv.appendChild(nameLabel);
     let nameInput = document.createElement("input");
     nameInput.type = "text";
@@ -39,6 +40,7 @@ export let newProjectFormLoad = function(currentObjects) {
     descriptionDiv.classList.add("new-project-description");
     let descriptionLabel = document.createElement("label");
     descriptionLabel.htmlFor = "description";
+    descriptionLabel.textContent = "Description";
     descriptionDiv.appendChild(descriptionLabel);
     let descriptionInput = document.createElement("input");
     descriptionInput.type = "text";
