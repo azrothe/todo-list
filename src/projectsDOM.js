@@ -36,13 +36,13 @@ function content(currentObjects) {
         projectDiv.appendChild(description);
         projectsDiv.appendChild(projectDiv);
 
-        currentObjects.setCurrentProject(project);
-        eventListenerProject(currentObjects, projectDiv);
+        eventListenerProject(currentObjects, projectDiv, project);
     }
 }
 
-function eventListenerProject(currentObjects, projectDiv) {
+function eventListenerProject(currentObjects, projectDiv, project) {
     projectDiv.addEventListener("click", () => {
+        currentObjects.setCurrentProject(project);
         itemsLoad(currentObjects);
     });
 }

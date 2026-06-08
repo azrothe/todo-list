@@ -52,13 +52,13 @@ let content = function(currentObjects) {
         itemDiv.appendChild(dueDate);
         itemsDiv.appendChild(itemDiv);
 
-        currentObjects.setCurrentItem(item);
-        eventListenerItem(currentObjects, itemDiv);
+        eventListenerItem(currentObjects, itemDiv, item);
     }
 }
 
-function eventListenerItem(currentObjects, itemDiv) {
+function eventListenerItem(currentObjects, itemDiv, item) {
     itemDiv.addEventListener("click", () => {
+        currentObjects.setCurrentItem(item);
         itemLoad(currentObjects);
     });
 }
